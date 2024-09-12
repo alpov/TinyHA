@@ -111,11 +111,11 @@ static STATE_DTMF process_dtmf(bool reset)
     if (reset) dtmfIndex = 0;
     if (!HasDelayElapsed(5, &dtmfDelay, true)) return DTMF_NONE;
 
-    static uint16_t dtmfStq = 0;
+    static uint8_t dtmfStq = 0;
     dtmfStq <<= 1;
     if (dtmf_stq()) dtmfStq |= 1;
 
-    if (dtmfStq == 0x7FFF) {
+    if ((dtmfStq & 0x1F) == 0x0F) {
         dtmfCode[dtmfIndex] = pgm_read_byte(&dtmfTable[dtmf_q()]);
         if (dtmfIndex < sizeof(dtmfCode)) dtmfIndex++;
         result = DTMF_PUSH;
@@ -125,7 +125,10 @@ static STATE_DTMF process_dtmf(bool reset)
         dtmfIndex = 0;
         bool lineValid = (dtmfCode[1] >= '1' && dtmfCode[1] <= '5');
         uint8_t line = 1 << (dtmfCode[1] - '1');
-        if (!lineValid || (clnd & line)) {
+        if (dtmfCode[1] == '0' && clnd != 0x1F) {
+            ring |= clnd ^ 0x1F;
+            result = DTMF_RING;
+        } else if (!lineValid || (clnd & line)) {
             result = DTMF_BUSY;
         } else {
             ring |= line;
