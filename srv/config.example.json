@@ -1,0 +1,1121 @@
+{
+    "cam_dir": "/var/lib/tinyha/doorbell",
+    "db": "/var/lib/tinyha/tinyha/tinyha.db",
+    "db_ram": "/run/tinyha-ram.db",
+    "vm_url": "http://127.0.0.1:8428",
+    "ping": [
+        "router",
+        "debian",
+        "nvr",
+        "tv",
+        "",
+        "",
+        "",
+        ""
+    ],
+    "io": {
+        "inp_garage": 1,
+        "inp_doorbell": 2,
+        "inp_ext_power": 3,
+        "inp_gate": 4,
+        "inp_oc_mask": [
+            1,
+            4
+        ],
+        "out_garage": 1,
+        "out_pump": 2,
+        "out_heater_l2": 3,
+        "out_heater_l1": 4,
+        "out_illumination": 5,
+        "out_water_shdn": 6,
+        "out_ext_power": 7
+    },
+    "nibe": {
+        "client_id": "CHANGE_ME",
+        "client_secret": "CHANGE_ME",
+        "device_id": "CHANGE_ME",
+        "redirect_url": "https://www.example.com/",
+        "token_filename": "/var/lib/tinyha/myuplink.json"
+    },
+    "php": {
+        "cam_user": "CHANGE_ME",
+        "cam_password": "CHANGE_ME",
+        "cam_url": "http://cam-%d.lan/onvif-http/snapshot?Profile_1",
+        "cam_doorbell": [
+            1,
+            2
+        ],
+        "cam_relpath": "doorbell",
+        "api_weather": "http://api.openweathermap.org/data/2.5/weather?id=3067696&units=metric&lang=cz&APPID=YOUR_API_KEY",
+        "api_forecast": "http://api.openweathermap.org/data/2.5/forecast?id=3067696&units=metric&lang=cz&APPID=YOUR_API_KEY",
+        "daemon_url": "udp://127.0.0.1:9011"
+    },
+    "sunset": {
+        "latitude": 50.08,
+        "longitude": 14.42,
+        "timezone": "Europe/Prague",
+        "shift": 0
+    },
+    "email": {
+        "user": "user@example.com",
+        "pass": "CHANGE_ME",
+        "from": "user@example.com",
+        "to": "user@example.com",
+        "footer": "TinyHA"
+    },
+    "chalupa": {
+        "db": "/var/lib/tinyha/chalupa/chalupa2.db",
+        "log": "/var/lib/tinyha/chalupa/log.txt"
+    },
+    "metrics": [
+        {
+            "name": "tank_flow_litres",
+            "src": "seq2",
+            "field": 1,
+            "valid": 1,
+            "unit": "l",
+            "type": "gauge",
+            "desc": "Prutokomer u retencni nadrze, litry od pulnoci (nuluje dailyCron)"
+        },
+        {
+            "name": "tank_volume_litres",
+            "src": "seq2",
+            "field": 2,
+            "valid": 2,
+            "unit": "l",
+            "type": "gauge",
+            "desc": "Objem vody v retencni nadrzi"
+        },
+        {
+            "name": "energy_wh",
+            "src": "seq2",
+            "field": 3,
+            "valid": 4,
+            "unit": "Wh",
+            "type": "gauge",
+            "desc": "Elektromer, Wh od pulnoci (nuluje dailyCron)"
+        },
+        {
+            "name": "power_watts",
+            "src": "seq2",
+            "field": 4,
+            "valid": 8,
+            "unit": "W",
+            "type": "gauge",
+            "desc": "Elektromer, okamzity vykon z periody pulzu"
+        },
+        {
+            "name": "psu_batt_current_amps",
+            "src": "seq2",
+            "field": 5,
+            "valid": 16,
+            "unit": "A",
+            "type": "gauge",
+            "desc": "Zdroj: proud baterie (+ nabijeni)"
+        },
+        {
+            "name": "psu_batt_voltage_volts",
+            "src": "seq2",
+            "field": 6,
+            "valid": 16,
+            "unit": "V",
+            "type": "gauge",
+            "desc": "Zdroj: napeti baterie"
+        },
+        {
+            "name": "psu_out_current_amps",
+            "src": "seq2",
+            "field": 7,
+            "valid": 32,
+            "unit": "A",
+            "type": "gauge",
+            "desc": "Zdroj: vystupni proud do sbernice"
+        },
+        {
+            "name": "psu_out_power_watts",
+            "src": "calc",
+            "unit": "W",
+            "type": "gauge",
+            "desc": "Zdroj: vystupni vykon = napeti baterie x vystupni proud"
+        },
+        {
+            "name": "tank_flow_litres_total",
+            "src": "total",
+            "of": "tank_flow_litres",
+            "unit": "l",
+            "type": "counter",
+            "desc": "Prutokomer u retencni nadrze, celkovy soucet (daemon pricita pri nulovani)"
+        },
+        {
+            "name": "energy_wh_total",
+            "src": "total",
+            "of": "energy_wh",
+            "unit": "Wh",
+            "type": "counter",
+            "desc": "Elektromer, celkovy soucet Wh (daemon pricita pri nulovani)"
+        },
+        {
+            "name": "temp_celsius",
+            "labels": {
+                "loc": "spajz"
+            },
+            "src": "owrd",
+            "index": 0,
+            "unit": "C",
+            "type": "gauge",
+            "desc": "DS18B20 spajz (t1, hlavni)"
+        },
+        {
+            "name": "temp_celsius",
+            "labels": {
+                "loc": "spajz2"
+            },
+            "src": "owrd",
+            "index": 1,
+            "unit": "C",
+            "type": "gauge",
+            "desc": "DS18B20 spajz, druhe cidlo vedle t1"
+        },
+        {
+            "name": "temp_celsius",
+            "labels": {
+                "loc": "garaz"
+            },
+            "src": "owrd",
+            "index": 2,
+            "unit": "C",
+            "type": "gauge",
+            "desc": "DS18B20 garaz (t3)"
+        },
+        {
+            "name": "temp_celsius",
+            "labels": {
+                "loc": "venku"
+            },
+            "src": "owrd",
+            "index": 3,
+            "unit": "C",
+            "type": "gauge",
+            "desc": "DS18B20 venkovni (t5)"
+        },
+        {
+            "name": "hat2_uptime_seconds",
+            "src": "stats",
+            "index": 0,
+            "unit": "s",
+            "type": "gauge",
+            "desc": "hat2: doba od startu"
+        },
+        {
+            "name": "hat2_cmd_all_total",
+            "src": "stats",
+            "index": 1,
+            "unit": "",
+            "type": "counter",
+            "desc": "hat2: citac cmd_all"
+        },
+        {
+            "name": "hat2_cmd_unknown_total",
+            "src": "stats",
+            "index": 2,
+            "unit": "",
+            "type": "counter",
+            "desc": "hat2: citac cmd_unknown"
+        },
+        {
+            "name": "hat2_proto_timeout_err_total",
+            "src": "stats",
+            "index": 3,
+            "unit": "",
+            "type": "counter",
+            "desc": "hat2: citac proto_timeout_err"
+        },
+        {
+            "name": "hat2_proto_addr_err_total",
+            "src": "stats",
+            "index": 4,
+            "unit": "",
+            "type": "counter",
+            "desc": "hat2: citac proto_addr_err"
+        },
+        {
+            "name": "hat2_proto_xor_err_total",
+            "src": "stats",
+            "index": 5,
+            "unit": "",
+            "type": "counter",
+            "desc": "hat2: citac proto_xor_err"
+        },
+        {
+            "name": "hat2_proto_rcvd_total",
+            "src": "stats",
+            "index": 6,
+            "unit": "",
+            "type": "counter",
+            "desc": "hat2: citac proto_rcvd"
+        },
+        {
+            "name": "hat2_comm_send_ok_total",
+            "src": "stats",
+            "index": 7,
+            "unit": "",
+            "type": "counter",
+            "desc": "hat2: citac comm_send_ok"
+        },
+        {
+            "name": "hat2_comm_send_err_total",
+            "src": "stats",
+            "index": 8,
+            "unit": "",
+            "type": "counter",
+            "desc": "hat2: citac comm_send_err"
+        },
+        {
+            "name": "hat2_comm_send_wait_total",
+            "src": "stats",
+            "index": 9,
+            "unit": "",
+            "type": "counter",
+            "desc": "hat2: citac comm_send_wait"
+        },
+        {
+            "name": "hat2_comm_recv_ok_total",
+            "src": "stats",
+            "index": 10,
+            "unit": "",
+            "type": "counter",
+            "desc": "hat2: citac comm_recv_ok"
+        },
+        {
+            "name": "hat2_comm_recv_err_total",
+            "src": "stats",
+            "index": 11,
+            "unit": "",
+            "type": "counter",
+            "desc": "hat2: citac comm_recv_err"
+        },
+        {
+            "name": "hat2_comm_recv_wait_total",
+            "src": "stats",
+            "index": 12,
+            "unit": "",
+            "type": "counter",
+            "desc": "hat2: citac comm_recv_wait"
+        },
+        {
+            "name": "hat2_comm_recv_timeout_total",
+            "src": "stats",
+            "index": 13,
+            "unit": "",
+            "type": "counter",
+            "desc": "hat2: citac comm_recv_timeout"
+        },
+        {
+            "name": "bus_seq1_ms",
+            "src": "diag",
+            "unit": "ms",
+            "type": "gauge",
+            "desc": "Nejdelsi doba SEQ1 za posledni kolo"
+        },
+        {
+            "name": "bus_seq2_ms",
+            "src": "diag",
+            "unit": "ms",
+            "type": "gauge",
+            "desc": "Doba SEQ2"
+        },
+        {
+            "name": "bus_seq2_valid",
+            "src": "diag",
+            "unit": "",
+            "type": "gauge",
+            "desc": "Pocet platnych skupin v SEQ2 (0-6)"
+        },
+        {
+            "name": "bus_owrd_valid",
+            "src": "diag",
+            "unit": "",
+            "type": "gauge",
+            "desc": "Pocet platnych cidel 1-Wire"
+        },
+        {
+            "name": "nibe_bt6",
+            "src": "nibe",
+            "param": 40014,
+            "unit": "C",
+            "type": "gauge",
+            "desc": "NIBE BT6 (myUplink parametr 40014)"
+        },
+        {
+            "name": "nibe_bt7",
+            "src": "nibe",
+            "param": 40013,
+            "unit": "C",
+            "type": "gauge",
+            "desc": "NIBE BT7 (myUplink parametr 40013)"
+        },
+        {
+            "name": "nibe_bt1",
+            "src": "nibe",
+            "param": 40004,
+            "unit": "C",
+            "type": "gauge",
+            "desc": "NIBE BT1 (myUplink parametr 40004)"
+        },
+        {
+            "name": "nibe_dm",
+            "src": "nibe",
+            "param": 40940,
+            "unit": "DM",
+            "type": "gauge",
+            "desc": "NIBE DM (myUplink parametr 40940)"
+        },
+        {
+            "name": "nibe_s1",
+            "src": "nibe",
+            "param": 43009,
+            "unit": "C",
+            "type": "gauge",
+            "desc": "NIBE S1 (myUplink parametr 43009)"
+        },
+        {
+            "name": "nibe_bt25",
+            "src": "nibe",
+            "param": 40071,
+            "unit": "C",
+            "type": "gauge",
+            "desc": "NIBE BT25 (myUplink parametr 40071)"
+        },
+        {
+            "name": "nibe_bt71",
+            "src": "nibe",
+            "param": 40152,
+            "unit": "C",
+            "type": "gauge",
+            "desc": "NIBE BT71 (myUplink parametr 40152)"
+        },
+        {
+            "name": "nibe_tadd",
+            "src": "nibe",
+            "param": 43081,
+            "unit": "",
+            "type": "counter",
+            "desc": "NIBE Tadd (myUplink parametr 43081)"
+        },
+        {
+            "name": "nibe_tcomp",
+            "src": "nibe",
+            "param": 44071,
+            "unit": "",
+            "type": "counter",
+            "desc": "NIBE Tcomp (myUplink parametr 44071)"
+        },
+        {
+            "name": "nibe_thot",
+            "src": "nibe",
+            "param": 44073,
+            "unit": "",
+            "type": "counter",
+            "desc": "NIBE Thot (myUplink parametr 44073)"
+        },
+        {
+            "name": "nibe_tcool",
+            "src": "nibe",
+            "param": 40737,
+            "unit": "",
+            "type": "counter",
+            "desc": "NIBE Tcool (myUplink parametr 40737)"
+        },
+        {
+            "name": "nibe_nstart",
+            "src": "nibe",
+            "param": 44069,
+            "unit": "",
+            "type": "counter",
+            "desc": "NIBE Nstart (myUplink parametr 44069)"
+        },
+        {
+            "name": "nibe_bt14",
+            "src": "nibe",
+            "param": 44059,
+            "unit": "C",
+            "type": "gauge",
+            "desc": "NIBE BT14 (myUplink parametr 44059)"
+        },
+        {
+            "name": "nibe_bt15",
+            "src": "nibe",
+            "param": 44060,
+            "unit": "C",
+            "type": "gauge",
+            "desc": "NIBE BT15 (myUplink parametr 44060)"
+        },
+        {
+            "name": "nibe_bt17",
+            "src": "nibe",
+            "param": 44061,
+            "unit": "C",
+            "type": "gauge",
+            "desc": "NIBE BT17 (myUplink parametr 44061)"
+        },
+        {
+            "name": "nibe_bt3",
+            "src": "nibe",
+            "param": 44055,
+            "unit": "C",
+            "type": "gauge",
+            "desc": "NIBE BT3 (myUplink parametr 44055)"
+        },
+        {
+            "name": "nibe_bt16",
+            "src": "nibe",
+            "param": 44363,
+            "unit": "C",
+            "type": "gauge",
+            "desc": "NIBE BT16 (myUplink parametr 44363)"
+        },
+        {
+            "name": "nibe_bt12",
+            "src": "nibe",
+            "param": 44058,
+            "unit": "C",
+            "type": "gauge",
+            "desc": "NIBE BT12 (myUplink parametr 44058)"
+        },
+        {
+            "name": "reed_closed",
+            "labels": {
+                "loc": "dvere"
+            },
+            "src": "seq1",
+            "part": "reed",
+            "bit": 1,
+            "unit": "",
+            "type": "gauge",
+            "desc": "Jazycek zaluzie dvere (1 = zavreno), pri zmene + 60 s"
+        },
+        {
+            "name": "reed_closed",
+            "labels": {
+                "loc": "pracovna"
+            },
+            "src": "seq1",
+            "part": "reed",
+            "bit": 2,
+            "unit": "",
+            "type": "gauge",
+            "desc": "Jazycek zaluzie pracovna (1 = zavreno), pri zmene + 60 s"
+        },
+        {
+            "name": "reed_closed",
+            "labels": {
+                "loc": "jidelna"
+            },
+            "src": "seq1",
+            "part": "reed",
+            "bit": 3,
+            "unit": "",
+            "type": "gauge",
+            "desc": "Jazycek zaluzie jidelna (1 = zavreno), pri zmene + 60 s"
+        },
+        {
+            "name": "reed_closed",
+            "labels": {
+                "loc": "terasa"
+            },
+            "src": "seq1",
+            "part": "reed",
+            "bit": 4,
+            "unit": "",
+            "type": "gauge",
+            "desc": "Jazycek zaluzie terasa (1 = zavreno), pri zmene + 60 s"
+        },
+        {
+            "name": "reed_closed",
+            "labels": {
+                "loc": "kuchyn"
+            },
+            "src": "seq1",
+            "part": "reed",
+            "bit": 5,
+            "unit": "",
+            "type": "gauge",
+            "desc": "Jazycek zaluzie kuchyn (1 = zavreno), pri zmene + 60 s"
+        },
+        {
+            "name": "reed_closed",
+            "labels": {
+                "loc": "patro_velka"
+            },
+            "src": "seq1",
+            "part": "reed",
+            "bit": 6,
+            "unit": "",
+            "type": "gauge",
+            "desc": "Jazycek zaluzie patro_velka (1 = zavreno), pri zmene + 60 s"
+        },
+        {
+            "name": "reed_closed",
+            "labels": {
+                "loc": "patro_mala"
+            },
+            "src": "seq1",
+            "part": "reed",
+            "bit": 7,
+            "unit": "",
+            "type": "gauge",
+            "desc": "Jazycek zaluzie patro_mala (1 = zavreno), pri zmene + 60 s"
+        },
+        {
+            "name": "reed_closed",
+            "labels": {
+                "loc": "patro_sever"
+            },
+            "src": "seq1",
+            "part": "reed",
+            "bit": 8,
+            "unit": "",
+            "type": "gauge",
+            "desc": "Jazycek zaluzie patro_sever (1 = zavreno), pri zmene + 60 s"
+        },
+        {
+            "name": "door_closed",
+            "labels": {
+                "loc": "garaz"
+            },
+            "src": "seq1",
+            "part": "inp",
+            "bit": 1,
+            "unit": "",
+            "type": "gauge",
+            "desc": "Garazova vrata (1 = zavreno)"
+        },
+        {
+            "name": "power_ext_online",
+            "src": "seq1",
+            "part": "inp",
+            "bit": 3,
+            "unit": "",
+            "type": "gauge",
+            "desc": "Hlavni napajeni (1 = je)"
+        },
+        {
+            "name": "door_closed",
+            "labels": {
+                "loc": "branka"
+            },
+            "src": "seq1",
+            "part": "inp",
+            "bit": 4,
+            "unit": "",
+            "type": "gauge",
+            "desc": "Branka (1 = zavreno)"
+        },
+        {
+            "name": "output_on",
+            "labels": {
+                "out": "garage"
+            },
+            "src": "seq1",
+            "part": "out",
+            "bit": 1,
+            "unit": "",
+            "type": "gauge",
+            "desc": "Vystup hat2 1 garage (1 = sepnuto)"
+        },
+        {
+            "name": "output_on",
+            "labels": {
+                "out": "pump"
+            },
+            "src": "seq1",
+            "part": "out",
+            "bit": 2,
+            "unit": "",
+            "type": "gauge",
+            "desc": "Vystup hat2 2 pump (1 = sepnuto)"
+        },
+        {
+            "name": "output_on",
+            "labels": {
+                "out": "heater_l2"
+            },
+            "src": "seq1",
+            "part": "out",
+            "bit": 3,
+            "unit": "",
+            "type": "gauge",
+            "desc": "Vystup hat2 3 heater_l2 (1 = sepnuto)"
+        },
+        {
+            "name": "output_on",
+            "labels": {
+                "out": "heater_l1"
+            },
+            "src": "seq1",
+            "part": "out",
+            "bit": 4,
+            "unit": "",
+            "type": "gauge",
+            "desc": "Vystup hat2 4 heater_l1 (1 = sepnuto)"
+        },
+        {
+            "name": "output_on",
+            "labels": {
+                "out": "illumination"
+            },
+            "src": "seq1",
+            "part": "out",
+            "bit": 5,
+            "unit": "",
+            "type": "gauge",
+            "desc": "Vystup hat2 5 illumination (1 = sepnuto)"
+        },
+        {
+            "name": "output_on",
+            "labels": {
+                "out": "water_shdn"
+            },
+            "src": "seq1",
+            "part": "out",
+            "bit": 6,
+            "unit": "",
+            "type": "gauge",
+            "desc": "Vystup hat2 6 water_shdn (1 = sepnuto)"
+        },
+        {
+            "name": "output_on",
+            "labels": {
+                "out": "ext_power"
+            },
+            "src": "seq1",
+            "part": "out",
+            "bit": 7,
+            "unit": "",
+            "type": "gauge",
+            "desc": "Vystup hat2 7 ext_power (1 = sepnuto)"
+        },
+        {
+            "name": "host_up",
+            "labels": {
+                "host": "router"
+            },
+            "src": "ping",
+            "index": 0,
+            "unit": "",
+            "type": "gauge",
+            "desc": "Ping router (1 = odpovida), kazdych 60 s"
+        },
+        {
+            "name": "host_up",
+            "labels": {
+                "host": "debian"
+            },
+            "src": "ping",
+            "index": 1,
+            "unit": "",
+            "type": "gauge",
+            "desc": "Ping debian (1 = odpovida), kazdych 60 s"
+        },
+        {
+            "name": "host_up",
+            "labels": {
+                "host": "nvr"
+            },
+            "src": "ping",
+            "index": 2,
+            "unit": "",
+            "type": "gauge",
+            "desc": "Ping nvr (1 = odpovida), kazdych 60 s"
+        },
+        {
+            "name": "host_up",
+            "labels": {
+                "host": "tv"
+            },
+            "src": "ping",
+            "index": 3,
+            "unit": "",
+            "type": "gauge",
+            "desc": "Ping tv (1 = odpovida), kazdych 60 s"
+        },
+        {
+            "name": "doorbell_ring",
+            "src": "event",
+            "unit": "",
+            "type": "gauge",
+            "desc": "Zazvoneni (hodnota 1 v case udalosti)"
+        },
+        {
+            "name": "temp_celsius",
+            "labels": {
+                "loc": "obyvak"
+            },
+            "src": "meas",
+            "param": "temp",
+            "unit": "C",
+            "type": "gauge",
+            "desc": "SCD30 obyvak, teplota"
+        },
+        {
+            "name": "co2_ppm",
+            "labels": {
+                "loc": "obyvak"
+            },
+            "src": "meas",
+            "param": "co2",
+            "unit": "ppm",
+            "type": "gauge",
+            "desc": "SCD30 obyvak, CO2"
+        },
+        {
+            "name": "humidity_percent",
+            "labels": {
+                "loc": "obyvak"
+            },
+            "src": "meas",
+            "param": "hum",
+            "unit": "%",
+            "type": "gauge",
+            "desc": "SCD30 obyvak, vlhkost"
+        },
+        {
+            "name": "energy_wh_daily",
+            "src": "import",
+            "unit": "Wh",
+            "type": "gauge",
+            "desc": "Denni spotreba z archivu MAX v optomeas.rrd, jen historie do nasazeni kroku 3"
+        },
+        {
+            "name": "temp_celsius",
+            "labels": {
+                "site": "chalupa",
+                "loc": "loznice"
+            },
+            "src": "chalupa_itp",
+            "alias": "loznice",
+            "param": "temp",
+            "unit": "C",
+            "type": "gauge",
+            "desc": "Chalupa IT+ loznice, teplota"
+        },
+        {
+            "name": "humidity_percent",
+            "labels": {
+                "site": "chalupa",
+                "loc": "loznice"
+            },
+            "src": "chalupa_itp",
+            "alias": "loznice",
+            "param": "hygro",
+            "unit": "%",
+            "type": "gauge",
+            "desc": "Chalupa IT+ loznice, vlhkost"
+        },
+        {
+            "name": "battery_low",
+            "labels": {
+                "site": "chalupa",
+                "loc": "loznice"
+            },
+            "src": "chalupa_itp",
+            "alias": "loznice",
+            "param": "lowbatt",
+            "unit": "",
+            "type": "gauge",
+            "desc": "Chalupa IT+ loznice, slaba baterie"
+        },
+        {
+            "name": "temp_celsius",
+            "labels": {
+                "site": "chalupa",
+                "loc": "kuchyn"
+            },
+            "src": "chalupa_itp",
+            "alias": "kuchyn",
+            "param": "temp",
+            "unit": "C",
+            "type": "gauge",
+            "desc": "Chalupa IT+ kuchyn, teplota"
+        },
+        {
+            "name": "humidity_percent",
+            "labels": {
+                "site": "chalupa",
+                "loc": "kuchyn"
+            },
+            "src": "chalupa_itp",
+            "alias": "kuchyn",
+            "param": "hygro",
+            "unit": "%",
+            "type": "gauge",
+            "desc": "Chalupa IT+ kuchyn, vlhkost"
+        },
+        {
+            "name": "battery_low",
+            "labels": {
+                "site": "chalupa",
+                "loc": "kuchyn"
+            },
+            "src": "chalupa_itp",
+            "alias": "kuchyn",
+            "param": "lowbatt",
+            "unit": "",
+            "type": "gauge",
+            "desc": "Chalupa IT+ kuchyn, slaba baterie"
+        },
+        {
+            "name": "temp_celsius",
+            "labels": {
+                "site": "chalupa",
+                "loc": "cimerka"
+            },
+            "src": "chalupa_itp",
+            "alias": "cimerka",
+            "param": "temp",
+            "unit": "C",
+            "type": "gauge",
+            "desc": "Chalupa IT+ cimerka, teplota"
+        },
+        {
+            "name": "humidity_percent",
+            "labels": {
+                "site": "chalupa",
+                "loc": "cimerka"
+            },
+            "src": "chalupa_itp",
+            "alias": "cimerka",
+            "param": "hygro",
+            "unit": "%",
+            "type": "gauge",
+            "desc": "Chalupa IT+ cimerka, vlhkost"
+        },
+        {
+            "name": "battery_low",
+            "labels": {
+                "site": "chalupa",
+                "loc": "cimerka"
+            },
+            "src": "chalupa_itp",
+            "alias": "cimerka",
+            "param": "lowbatt",
+            "unit": "",
+            "type": "gauge",
+            "desc": "Chalupa IT+ cimerka, slaba baterie"
+        },
+        {
+            "name": "temp_celsius",
+            "labels": {
+                "site": "chalupa",
+                "loc": "venku"
+            },
+            "src": "chalupa_itp",
+            "alias": "venkovni",
+            "param": "temp",
+            "unit": "C",
+            "type": "gauge",
+            "desc": "Chalupa IT+ venkovni, teplota"
+        },
+        {
+            "name": "humidity_percent",
+            "labels": {
+                "site": "chalupa",
+                "loc": "venku"
+            },
+            "src": "chalupa_itp",
+            "alias": "venkovni",
+            "param": "hygro",
+            "unit": "%",
+            "type": "gauge",
+            "desc": "Chalupa IT+ venkovni, vlhkost"
+        },
+        {
+            "name": "battery_low",
+            "labels": {
+                "site": "chalupa",
+                "loc": "venku"
+            },
+            "src": "chalupa_itp",
+            "alias": "venkovni",
+            "param": "lowbatt",
+            "unit": "",
+            "type": "gauge",
+            "desc": "Chalupa IT+ venkovni, slaba baterie"
+        },
+        {
+            "name": "dewpoint_celsius",
+            "labels": {
+                "site": "chalupa",
+                "loc": "uvnitr"
+            },
+            "src": "chalupa_calc",
+            "param": "dew_in",
+            "unit": "C",
+            "type": "gauge",
+            "desc": "Chalupa rosny bod z prumeru loznice, kuchyn, cimerka (dewpoint.php)"
+        },
+        {
+            "name": "dewpoint_celsius",
+            "labels": {
+                "site": "chalupa",
+                "loc": "venku"
+            },
+            "src": "chalupa_calc",
+            "param": "dew_out",
+            "unit": "C",
+            "type": "gauge",
+            "desc": "Chalupa rosny bod venku (dewpoint.php)"
+        },
+        {
+            "name": "studna_level",
+            "labels": {
+                "site": "chalupa"
+            },
+            "src": "chalupa_itp",
+            "alias": "studna",
+            "param": "level",
+            "unit": "",
+            "type": "gauge",
+            "desc": "Chalupa studna, hladina (surova hodnota, 0 = neplatne)"
+        },
+        {
+            "name": "studna_pump_time",
+            "labels": {
+                "site": "chalupa"
+            },
+            "src": "chalupa_itp",
+            "alias": "studna",
+            "param": "pump_time",
+            "unit": "",
+            "type": "gauge",
+            "desc": "Chalupa studna, doba chodu cerpadla (surova hodnota, 0 a 106 = neplatne)"
+        },
+        {
+            "name": "temp_celsius",
+            "labels": {
+                "site": "chalupa",
+                "loc": "venku_ntc"
+            },
+            "src": "chalupa_adc",
+            "param": "text",
+            "unit": "C",
+            "type": "gauge",
+            "desc": "Chalupa NTC venku (adc.text)"
+        },
+        {
+            "name": "temp_celsius",
+            "labels": {
+                "site": "chalupa",
+                "loc": "predsin_ntc"
+            },
+            "src": "chalupa_adc",
+            "param": "tint",
+            "unit": "C",
+            "type": "gauge",
+            "desc": "Chalupa NTC predsin (adc.tint)"
+        },
+        {
+            "name": "battery_volts",
+            "labels": {
+                "site": "chalupa"
+            },
+            "src": "chalupa_adc",
+            "param": "vbatt",
+            "unit": "V",
+            "type": "gauge",
+            "desc": "Chalupa akumulator"
+        },
+        {
+            "name": "output_on",
+            "labels": {
+                "site": "chalupa",
+                "out": "wc"
+            },
+            "src": "chalupa_adc",
+            "bit": 1,
+            "param": "outputs",
+            "unit": "",
+            "type": "gauge",
+            "desc": "Chalupa vystup 1 WC"
+        },
+        {
+            "name": "output_on",
+            "labels": {
+                "site": "chalupa",
+                "out": "vetrani"
+            },
+            "src": "chalupa_adc",
+            "bit": 2,
+            "param": "outputs",
+            "unit": "",
+            "type": "gauge",
+            "desc": "Chalupa vystup 2 vetrani"
+        },
+        {
+            "name": "chalupa_signalq",
+            "labels": {
+                "site": "chalupa"
+            },
+            "src": "chalupa_stats",
+            "param": "signalq",
+            "unit": "",
+            "type": "gauge",
+            "desc": "Chalupa upload: sila signalu GSM"
+        },
+        {
+            "name": "chalupa_cnt",
+            "labels": {
+                "site": "chalupa"
+            },
+            "src": "chalupa_stats",
+            "param": "cnt",
+            "unit": "",
+            "type": "gauge",
+            "desc": "Chalupa upload: pocet zaznamu v davce"
+        },
+        {
+            "name": "chalupa_cnt_pwron",
+            "labels": {
+                "site": "chalupa"
+            },
+            "src": "chalupa_stats",
+            "param": "cnt_pwron",
+            "unit": "",
+            "type": "gauge",
+            "desc": "Chalupa upload: citac zapnuti"
+        },
+        {
+            "name": "chalupa_cnt_lowbatt",
+            "labels": {
+                "site": "chalupa"
+            },
+            "src": "chalupa_stats",
+            "param": "cnt_lowbatt",
+            "unit": "",
+            "type": "gauge",
+            "desc": "Chalupa upload: citac slabe baterie"
+        },
+        {
+            "name": "chalupa_cnt_itplus",
+            "labels": {
+                "site": "chalupa"
+            },
+            "src": "chalupa_stats",
+            "param": "cnt_itplus",
+            "unit": "",
+            "type": "gauge",
+            "desc": "Chalupa upload: citac prijmu IT+"
+        },
+        {
+            "name": "chalupa_cnt_gsm",
+            "labels": {
+                "site": "chalupa"
+            },
+            "src": "chalupa_stats",
+            "param": "cnt_gsm",
+            "unit": "",
+            "type": "gauge",
+            "desc": "Chalupa upload: citac GSM spojeni"
+        }
+    ]
+}

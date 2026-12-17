@@ -1,0 +1,192 @@
+{
+    "_comment": "Dashboardy pro graphs-vm.php (kroky 5 a 6, tinyha/docs/navrhy-server.md). Nezavisle na knihovne grafu. Typy serii: avg = prumer za krok (+ pas min/max na dlouhem rozsahu), state = 0/1 jako schody (na dlouhem rozsahu podil casu; invert = 1 - hodnota, states = popisky 0 a 1), daily = denni spotreba z citace (total) a pred T0 z importu (daily), increase = denni prirustek citace (total), daymax = denni maximum hodnoty nulovane o pulnoci (q). Denni typy na rozsahu nad 100 dni jako mesicni soucty. Volby serie: axis = index osy y (units), hidden = v legende vypnuta, gap = s, delsi mezera v datech prerusi caru (vychozi 2 h, ridke vzorky delsi). Panel: limits = vodorovne cary limitu na prvni ose (cervene carkovane). Dashboard: events = zdroj udalosti (tinyha nebo chalupa, viz api/events.php), since = zacatek dat ve VM (rozsah max), min_range = nejkratsi nabizeny rozsah, overview = prehled poslednich hodnot nad grafy (upload = cas posledni davky a perioda odesilani v s, rows = radky s dotazy, link = odkaz za casem davky, connections = pocet poslednich spojeni chalupy z tabulky stats). Dotazy sestavuje api/series.php, z prohlizece jdou jen id dashboardu a panelu.",
+    "house": {
+        "title": "Dům",
+        "range": "7d",
+        "since": "2021-09-19",
+        "events": "tinyha",
+        "panels": [
+            {"id": "temp_out", "title": "Teploty venku", "units": ["°C"], "height": 400, "series": [
+                {"label": "doma venku", "type": "avg", "q": "temp_celsius{site=\"tinyha\",loc=\"venku\"}"},
+                {"label": "chalupa venku", "type": "avg", "q": "temp_celsius{site=\"chalupa\",loc=\"venku\"}"}
+            ]},
+            {"id": "temp_in", "title": "Teploty uvnitř", "units": ["°C"], "height": 400, "series": [
+                {"label": "obývák", "type": "avg", "q": "temp_celsius{site=\"tinyha\",loc=\"obyvak\"}"},
+                {"label": "špajz", "type": "avg", "q": "temp_celsius{site=\"tinyha\",loc=\"spajz\"}"},
+                {"label": "garáž", "type": "avg", "q": "temp_celsius{site=\"tinyha\",loc=\"garaz\"}"}
+            ]},
+            {"id": "co2", "title": "CO2 obývák", "units": ["ppm"], "height": 200, "limits": [1200], "series": [
+                {"label": "CO2", "type": "avg", "q": "co2_ppm{site=\"tinyha\",loc=\"obyvak\"}"}
+            ]},
+            {"id": "hum", "title": "Vlhkost obývák", "units": ["%"], "height": 200, "series": [
+                {"label": "vlhkost", "type": "avg", "q": "humidity_percent{site=\"tinyha\",loc=\"obyvak\"}"}
+            ]},
+            {"id": "power", "title": "Elektřina", "units": ["W", "kWh"], "height": 260, "series": [
+                {"label": "spotřeba za den", "type": "daily", "axis": 1, "scale": 0.001,
+                 "total": "energy_wh_total{site=\"tinyha\"}", "daily": "energy_wh_daily{site=\"tinyha\"}"},
+                {"label": "výkon", "type": "avg", "q": "power_watts{site=\"tinyha\"}"}
+            ]},
+            {"id": "tank", "title": "Nádrž", "units": ["l", "l"], "height": 220, "series": [
+                {"label": "objem", "type": "avg", "q": "tank_volume_litres{site=\"tinyha\"}"},
+                {"label": "průtok za den", "type": "daymax", "axis": 1, "q": "tank_flow_litres{site=\"tinyha\"}"}
+            ]},
+            {"id": "doors", "title": "Okna a dveře (1 = otevřeno)", "units": [""], "series": [
+                {"label": "dveře", "type": "state", "invert": true, "states": ["zavřeno", "otevřeno"], "q": "reed_closed{site=\"tinyha\",loc=\"dvere\"}"},
+                {"label": "pracovna", "type": "state", "invert": true, "states": ["zavřeno", "otevřeno"], "q": "reed_closed{site=\"tinyha\",loc=\"pracovna\"}"},
+                {"label": "jídelna", "type": "state", "invert": true, "states": ["zavřeno", "otevřeno"], "q": "reed_closed{site=\"tinyha\",loc=\"jidelna\"}"},
+                {"label": "terasa", "type": "state", "invert": true, "states": ["zavřeno", "otevřeno"], "q": "reed_closed{site=\"tinyha\",loc=\"terasa\"}"},
+                {"label": "kuchyň", "type": "state", "invert": true, "states": ["zavřeno", "otevřeno"], "q": "reed_closed{site=\"tinyha\",loc=\"kuchyn\"}"},
+                {"label": "patro velká", "type": "state", "invert": true, "states": ["zavřeno", "otevřeno"], "q": "reed_closed{site=\"tinyha\",loc=\"patro_velka\"}"},
+                {"label": "patro malá", "type": "state", "invert": true, "states": ["zavřeno", "otevřeno"], "q": "reed_closed{site=\"tinyha\",loc=\"patro_mala\"}"},
+                {"label": "patro sever", "type": "state", "invert": true, "states": ["zavřeno", "otevřeno"], "q": "reed_closed{site=\"tinyha\",loc=\"patro_sever\"}"},
+                {"label": "garážová vrata", "type": "state", "invert": true, "states": ["zavřeno", "otevřeno"], "q": "door_closed{site=\"tinyha\",loc=\"garaz\"}"},
+                {"label": "branka", "type": "state", "invert": true, "states": ["zavřeno", "otevřeno"], "q": "door_closed{site=\"tinyha\",loc=\"branka\"}"}
+            ]}
+        ]
+    },
+    "heating": {
+        "title": "Topení",
+        "range": "7d",
+        "since": "2021-09-19",
+        "events": "tinyha",
+        "panels": [
+            {"id": "flow", "title": "Topná voda", "units": ["°C"], "height": 320, "series": [
+                {"label": "venku BT1", "type": "avg", "q": "nibe_bt1{site=\"tinyha\"}"},
+                {"label": "vypočtená výstupní S1", "type": "avg", "q": "nibe_s1{site=\"tinyha\"}"},
+                {"label": "výstup BT25", "type": "avg", "q": "nibe_bt25{site=\"tinyha\"}"},
+                {"label": "zpátečka BT71", "type": "avg", "q": "nibe_bt71{site=\"tinyha\"}"}
+            ]},
+            {"id": "hotwater", "title": "Teplá voda", "units": ["°C"], "height": 220, "series": [
+                {"label": "nabíjení BT6", "type": "avg", "q": "nibe_bt6{site=\"tinyha\"}"},
+                {"label": "nahoře BT7", "type": "avg", "q": "nibe_bt7{site=\"tinyha\"}"}
+            ]},
+            {"id": "dm", "title": "Stupeňminuty", "units": ["DM"], "height": 200, "series": [
+                {"label": "DM", "type": "avg", "q": "nibe_dm{site=\"tinyha\"}"}
+            ]},
+            {"id": "compressor", "title": "Kompresor", "units": ["°C"], "height": 280, "series": [
+                {"label": "horký plyn BT14", "type": "avg", "q": "nibe_bt14{site=\"tinyha\"}"},
+                {"label": "výparník BT16", "type": "avg", "q": "nibe_bt16{site=\"tinyha\"}"},
+                {"label": "zpátečka BT3", "type": "avg", "hidden": true, "q": "nibe_bt3{site=\"tinyha\"}"},
+                {"label": "kondenzátor BT12", "type": "avg", "hidden": true, "q": "nibe_bt12{site=\"tinyha\"}"},
+                {"label": "kapalina BT15", "type": "avg", "hidden": true, "q": "nibe_bt15{site=\"tinyha\"}"},
+                {"label": "sání BT17", "type": "avg", "hidden": true, "q": "nibe_bt17{site=\"tinyha\"}"}
+            ]},
+            {"id": "runtime", "title": "Provoz za den", "units": ["h", "startů"], "height": 260, "series": [
+                {"label": "kompresor", "type": "increase", "total": "nibe_tcomp{site=\"tinyha\"}"},
+                {"label": "teplá voda", "type": "increase", "total": "nibe_thot{site=\"tinyha\"}"},
+                {"label": "dotop", "type": "increase", "total": "nibe_tadd{site=\"tinyha\"}"},
+                {"label": "chlazení", "type": "increase", "hidden": true, "total": "nibe_tcool{site=\"tinyha\"}"},
+                {"label": "starty kompresoru", "type": "increase", "axis": 1, "total": "nibe_nstart{site=\"tinyha\"}"}
+            ]}
+        ]
+    },
+    "cottage": {
+        "title": "Chalupa",
+        "range": "7d",
+        "since": "2021-10-10",
+        "min_range": "7d",
+        "overview": {
+            "upload": {"q": "chalupa_cnt{site=\"chalupa\"}", "period": 65224},
+            "link": {"text": "databáze", "href": "ch/up.php"},
+            "connections": 5,
+            "rows": [
+                {"label": "Ložnice", "items": [{"q": "temp_celsius{site=\"chalupa\",loc=\"loznice\"}", "unit": "°C", "digits": 1}, {"q": "humidity_percent{site=\"chalupa\",loc=\"loznice\"}", "unit": "%", "digits": 0}]},
+                {"label": "Kuchyň", "items": [{"q": "temp_celsius{site=\"chalupa\",loc=\"kuchyn\"}", "unit": "°C", "digits": 1}, {"q": "humidity_percent{site=\"chalupa\",loc=\"kuchyn\"}", "unit": "%", "digits": 0}]},
+                {"label": "Cimerka", "items": [{"q": "temp_celsius{site=\"chalupa\",loc=\"cimerka\"}", "unit": "°C", "digits": 1}, {"q": "humidity_percent{site=\"chalupa\",loc=\"cimerka\"}", "unit": "%", "digits": 0}]},
+                {"label": "Venku", "items": [{"q": "temp_celsius{site=\"chalupa\",loc=\"venku\"}", "unit": "°C", "digits": 1}, {"q": "humidity_percent{site=\"chalupa\",loc=\"venku\"}", "unit": "%", "digits": 0}]},
+                {"label": "Předsíň NTC", "items": [{"q": "temp_celsius{site=\"chalupa\",loc=\"predsin_ntc\"}", "unit": "°C", "digits": 1}]},
+                {"label": "Venku NTC", "items": [{"q": "temp_celsius{site=\"chalupa\",loc=\"venku_ntc\"}", "unit": "°C", "digits": 1}]},
+                {"label": "Akumulátor", "items": [{"q": "battery_volts{site=\"chalupa\"}", "unit": "V", "digits": 2}]},
+                {"label": "Studna", "items": [{"q": "studna_level{site=\"chalupa\"}", "unit": "cm", "digits": 0}, {"q": "studna_pump_time{site=\"chalupa\"}", "unit": "min", "digits": 0}]}
+            ]
+        },
+        "events": "chalupa",
+        "panels": [
+            {"id": "temp", "title": "Teploty", "units": ["°C"], "height": 400, "series": [
+                {"label": "venku", "type": "avg", "q": "temp_celsius{site=\"chalupa\",loc=\"venku\"}"},
+                {"label": "ložnice", "type": "avg", "q": "temp_celsius{site=\"chalupa\",loc=\"loznice\"}"},
+                {"label": "kuchyň", "type": "avg", "q": "temp_celsius{site=\"chalupa\",loc=\"kuchyn\"}"},
+                {"label": "cimerka", "type": "avg", "q": "temp_celsius{site=\"chalupa\",loc=\"cimerka\"}"},
+                {"label": "venku NTC", "type": "avg", "hidden": true, "q": "temp_celsius{site=\"chalupa\",loc=\"venku_ntc\"}"},
+                {"label": "předsíň NTC", "type": "avg", "hidden": true, "q": "temp_celsius{site=\"chalupa\",loc=\"predsin_ntc\"}"}
+            ]},
+            {"id": "hum", "title": "Vlhkost", "units": ["%"], "height": 260, "series": [
+                {"label": "venku", "type": "avg", "q": "humidity_percent{site=\"chalupa\",loc=\"venku\"}"},
+                {"label": "ložnice", "type": "avg", "q": "humidity_percent{site=\"chalupa\",loc=\"loznice\"}"},
+                {"label": "kuchyň", "type": "avg", "q": "humidity_percent{site=\"chalupa\",loc=\"kuchyn\"}"},
+                {"label": "cimerka", "type": "avg", "q": "humidity_percent{site=\"chalupa\",loc=\"cimerka\"}"}
+            ]},
+            {"id": "dew", "title": "Rosný bod", "units": ["°C"], "height": 220, "series": [
+                {"label": "uvnitř (průměr)", "type": "avg", "q": "dewpoint_celsius{site=\"chalupa\",loc=\"uvnitr\"}"},
+                {"label": "venku", "type": "avg", "q": "dewpoint_celsius{site=\"chalupa\",loc=\"venku\"}"}
+            ]},
+            {"id": "battery", "title": "Akumulátor", "units": ["V"], "height": 200, "series": [
+                {"label": "napětí", "type": "avg", "q": "battery_volts{site=\"chalupa\"}"}
+            ]},
+            {"id": "well", "title": "Studna", "units": ["", ""], "height": 220, "series": [
+                {"label": "hladina", "type": "avg", "q": "studna_level{site=\"chalupa\"}"},
+                {"label": "doba čerpadla", "type": "avg", "axis": 1, "q": "studna_pump_time{site=\"chalupa\"}"}
+            ]},
+            {"id": "outputs", "title": "Výstupy (1 = zapnuto)", "units": [""], "series": [
+                {"label": "WC", "type": "state", "states": ["vypnuto", "zapnuto"], "q": "output_on{site=\"chalupa\",out=\"wc\"}"},
+                {"label": "větrání", "type": "state", "states": ["vypnuto", "zapnuto"], "q": "output_on{site=\"chalupa\",out=\"vetrani\"}"}
+            ]},
+            {"id": "battery_low", "title": "Baterie čidel (1 = slabá)", "units": [""], "series": [
+                {"label": "ložnice", "type": "state", "states": ["OK", "slabá"], "q": "battery_low{site=\"chalupa\",loc=\"loznice\"}"},
+                {"label": "kuchyň", "type": "state", "states": ["OK", "slabá"], "q": "battery_low{site=\"chalupa\",loc=\"kuchyn\"}"},
+                {"label": "cimerka", "type": "state", "states": ["OK", "slabá"], "q": "battery_low{site=\"chalupa\",loc=\"cimerka\"}"},
+                {"label": "venku", "type": "state", "states": ["OK", "slabá"], "q": "battery_low{site=\"chalupa\",loc=\"venku\"}"}
+            ]},
+            {"id": "gsm", "title": "Signál GSM", "units": [""], "height": 180, "series": [
+                {"label": "síla signálu", "type": "avg", "gap": 172800, "q": "chalupa_signalq{site=\"chalupa\"}"}
+            ]}
+        ]
+    },
+    "system": {
+        "title": "TinyHA",
+        "range": "7d",
+        "since": "2021-09-19",
+        "events": "tinyha",
+        "panels": [
+            {"id": "psu", "title": "Zdroj", "units": ["A"], "height": 220, "series": [
+                {"label": "proud baterie", "type": "avg", "q": "psu_batt_current_amps{site=\"tinyha\"}"},
+                {"label": "výstupní proud", "type": "avg", "q": "psu_out_current_amps{site=\"tinyha\"}"}
+            ]},
+            {"id": "psu_power", "title": "Výkon do sběrnice", "units": ["W"], "height": 200, "series": [
+                {"label": "výkon", "type": "avg", "q": "psu_out_power_watts{site=\"tinyha\"}"}
+            ]},
+            {"id": "batt_voltage", "title": "Napětí baterie", "units": ["V"], "height": 200, "series": [
+                {"label": "napětí", "type": "avg", "q": "psu_batt_voltage_volts{site=\"tinyha\"}"}
+            ]},
+            {"id": "ping", "title": "Ping (1 = odpovídá)", "units": [""], "series": [
+                {"label": "router", "type": "state", "states": ["nedostupný", "OK"], "q": "host_up{site=\"tinyha\",host=\"router\"}"},
+                {"label": "debian", "type": "state", "states": ["nedostupný", "OK"], "q": "host_up{site=\"tinyha\",host=\"debian\"}"},
+                {"label": "NVR", "type": "state", "states": ["nedostupný", "OK"], "q": "host_up{site=\"tinyha\",host=\"nvr\"}"},
+                {"label": "TV", "type": "state", "states": ["nedostupný", "OK"], "q": "host_up{site=\"tinyha\",host=\"tv\"}"}
+            ]},
+            {"id": "outputs", "title": "Výstupy hat2 (1 = sepnuto)", "units": [""], "series": [
+                {"label": "garáž", "type": "state", "states": ["vypnuto", "sepnuto"], "q": "output_on{site=\"tinyha\",out=\"garage\"}"},
+                {"label": "čerpadlo", "type": "state", "states": ["vypnuto", "sepnuto"], "q": "output_on{site=\"tinyha\",out=\"pump\"}"},
+                {"label": "topení L2", "type": "state", "states": ["vypnuto", "sepnuto"], "q": "output_on{site=\"tinyha\",out=\"heater_l2\"}"},
+                {"label": "topení L1", "type": "state", "states": ["vypnuto", "sepnuto"], "q": "output_on{site=\"tinyha\",out=\"heater_l1\"}"},
+                {"label": "osvětlení", "type": "state", "states": ["vypnuto", "sepnuto"], "q": "output_on{site=\"tinyha\",out=\"illumination\"}"},
+                {"label": "uzávěr vody", "type": "state", "states": ["vypnuto", "sepnuto"], "q": "output_on{site=\"tinyha\",out=\"water_shdn\"}"},
+                {"label": "externí napájení", "type": "state", "states": ["vypnuto", "sepnuto"], "q": "output_on{site=\"tinyha\",out=\"ext_power\"}"}
+            ]},
+            {"id": "bus", "title": "Sběrnice", "units": ["ms", "počet"], "height": 240, "series": [
+                {"label": "SEQ1", "type": "avg", "q": "bus_seq1_ms{site=\"tinyha\"}"},
+                {"label": "SEQ2", "type": "avg", "q": "bus_seq2_ms{site=\"tinyha\"}"},
+                {"label": "platné skupiny SEQ2", "type": "avg", "axis": 1, "q": "bus_seq2_valid{site=\"tinyha\"}"},
+                {"label": "platná čidla 1-Wire", "type": "avg", "axis": 1, "q": "bus_owrd_valid{site=\"tinyha\"}"}
+            ]},
+            {"id": "bus_errors", "title": "Chyby sběrnice za den", "units": ["počet"], "height": 240, "series": [
+                {"label": "timeout protokolu", "type": "increase", "total": "hat2_proto_timeout_err_total{site=\"tinyha\"}"},
+                {"label": "chybná adresa", "type": "increase", "total": "hat2_proto_addr_err_total{site=\"tinyha\"}"},
+                {"label": "chybný XOR", "type": "increase", "total": "hat2_proto_xor_err_total{site=\"tinyha\"}"},
+                {"label": "chyba odeslání", "type": "increase", "total": "hat2_comm_send_err_total{site=\"tinyha\"}"},
+                {"label": "chyba příjmu", "type": "increase", "total": "hat2_comm_recv_err_total{site=\"tinyha\"}"},
+                {"label": "timeout příjmu", "type": "increase", "total": "hat2_comm_recv_timeout_total{site=\"tinyha\"}"}
+            ]}
+        ]
+    }
+}
